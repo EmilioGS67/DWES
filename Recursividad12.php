@@ -14,5 +14,7 @@ function hanoi($n, $origen, $destino, $auxiliar)
     hanoi($n - 1, $auxiliar, $destino, $origen);
 }
 
-echo "<h3>hanoi(3, \"A\", \"C\", \"B\")</h3>";
-hanoi(3, "A", "C", "B"); 
+$h = 7;
+echo "<h3>Hanoi(", $h, " discos, \"varilla A\", \"varilla C\" y \"varilla B\")</h3>"; 
+hanoi($h, "A", "C", "B");
+
