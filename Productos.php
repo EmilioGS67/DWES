@@ -1,21 +1,31 @@
-<?php 
+<?php
+$productos = ["Teclado" => 25.50, "Ratón" => 15.00, "Monitor" => 120.99, "Auriculares" => 30.00];
 
-$producto = ["Queso" => 5, "Pan" => 1, "Ford Fiesta" => 2000, "Sugus" => 0.2];
-
-$productoE = json_encode($producto);
+$productosCodificados = htmlspecialchars(json_encode($productos));
 
 ?>
 
-<form method="post">
-    <input type="hidden" id="datos" value="<?php echo htmlspecialchars($productoE)?>">
-    <button type="submit">Enviar</button>
-</form>
+    <form method="post" action="productos.php">
+        <input type="hidden" name="datos" value="<?php echo $productosCodificados; ?>">
+        <input type="submit" value="Enviar">
+    </form>
 
-<?php if (!empty($productoE)) {
-    
-    echo "Hola";
+    <?php
 
-    }else{
-        echo "El array no contiene valores";
-    }   
-?>
+    if (isset($_POST['datos'])) {
+        $lista = json_decode($_POST['datos'], true);
+
+        echo "<br><table border='1'>";
+        echo "<tr><th>Producto</th><th>Precio</th></tr>";
+
+        foreach ($lista as $producto => $precio) {
+            echo "<tr>";
+            echo "<td>$producto</td>";
+            echo "<td>$precio €</td>";
+            echo "</tr>";
+        }
+
+        echo "</table>";
+    }
+    ?>
+</html>

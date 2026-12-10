@@ -39,8 +39,8 @@ echo "<br>";
 
 $alumnoJD = json_decode($alumnoJ);
 
-foreach($alumnoJD as $nombreA => $datos){
-    $mediaNotas = ($datos[1] + $datos[2] + $datos[3])/3;
+foreach($alumnoJD as $nombreA => $datos2){
+    $mediaNotas = ($datos2[1] + $datos2[2] + $datos2[3])/3;
 
     echo $nombreA;
     echo "<br>";
